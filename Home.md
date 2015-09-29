@@ -21,13 +21,13 @@ The server logs every access request so you can monitor it for security purposes
 By default, the config file will be stored in the cfg folder inside the module.  You can create your own configuration file.
 
 The configuration file is in the JSON format.  The format is as follows:
-0. port - Integer. The port this server should listen on.
-0. secure - Boolean. If you set this to true, https will be used.
-0. privkey - String. If you set secure to true, use this to specify the location of your private key file.
-0. pubcert - String. If you set secure to true, use this to specify the location of your public key file.
-0. keypass - String. If you have a password for the private key, you can specify it here.
-0. cacert - String. If you set secure to true, use this to specify the location of your certificate authority certificate.  If you're using a certificate signed by an already-trusted authority, leave this blank.
-0. shutphrase - String. This acts like a password that you can use to control who can give the shutdown command.  The app will prompt you for this.  It defaults to 'supersecret'.
+1. port - Integer. The port this server should listen on.
+1. secure - Boolean. If you set this to true, https will be used.
+1. privkey - String. If you set secure to true, use this to specify the location of your private key file.
+1. pubcert - String. If you set secure to true, use this to specify the location of your public key file.
+1. keypass - String. If you have a password for the private key, you can specify it here.
+1. cacert - String. If you set secure to true, use this to specify the location of your certificate authority certificate.  If you're using a certificate signed by an already-trusted authority, leave this blank.
+1. shutphrase - String. This acts like a password that you can use to control who can give the shutdown command.  The app will prompt you for this.  It defaults to 'supersecret'.
 
 ## HTTPS certificates
 If you wish, you can configure https to work with RemTroll.  The server will
@@ -51,7 +51,7 @@ you can follow [this site](https://mnx.io/blog/removing-a-passphrase-from-an-ssl
 [This tutorial](https://www.linux.com/learn/tutorials/392099-creating-self-signed-ssl-certificates-for-apache-on-linux) has excellent instructions on setting up an SSL certificate if you do not want to pay for one.  Chrome will not like the certificate because it's not issued by a Certificate Authority but it functions just fine if you ignore the security warnings.
 
 You can follow these steps on the above site:
-0. Generate the CSR
-0. Generate the Certificate
-0. new.cert.cert is your pubcert entry in the config file. 
-0. new.cert.key is your private key entry in the config file.  It will be password protected since you enter a password as part of the CSR step.  Follow the steps above to remove the password if you wish.
+1. Generate the CSR
+1. Generate the Certificate
+1. new.cert.cert is your pubcert entry in the config file. 
+1. new.cert.key is your private key entry in the config file.  It will be password protected since you enter a password as part of the CSR step.  Follow the steps above to remove the password if you wish.
