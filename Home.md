@@ -8,10 +8,13 @@ RemTroll is hosted on npm.  Make sure you have the [latest version](https://docs
 
 ## Install
 To install from the command line, run:
+
 `npm install remtroll-server -g`
 
 You will then be able to run remtroll-server by doing the following:
+
 `remtroll-server <config path>`
+
 where config path is the path to your configuration file.  This is optional as you can edit the configuration file in the module directory where remtroll-server is installed.
 
 ## Logging
