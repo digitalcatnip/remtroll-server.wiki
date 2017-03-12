@@ -1,6 +1,13 @@
 # Remtroll Server
 This wiki provides addition configuration options for RemTroll Server to help those with more advanced setups.
 
+1. [Prerequistes](#prerequisites)
+2. [Install](#install)
+3. [Logging](#logging)
+4. [Configuration](#configuration)
+5. [HTTPS Certificates](#https-certificates)
+6. [Self-signed certificate](#self-signed-certificate)
+
 ## Prerequisites
 You must have [NodeJS](https://nodejs.org/en/) installed to run the RemTroll server.
 
@@ -51,11 +58,11 @@ Lessons learned and an easy way to get your certificate on your iPhone or iPad.
 If you'd like to remove the password on your RSA private key for the certificate,
 you can follow [this site](https://mnx.io/blog/removing-a-passphrase-from-an-ssl-key/).
 
-## Creating a self-signed certificate
+## Self-signed certificate
 
 Assuming you have [OpenSSL](https://www.openssl.org/) installed on your system, the following three commands will generate a certificate that you can use to enable a secure RemTroll server.
 
-For the following, the private key file will be called server-key.pem and the SSL certificate will be called server-cert.pem.
+For the following, the private key file will be called **server-key.pem** and the SSL certificate will be called **server-cert.pem**.
 
 1. `openssl genrsa -out server-key.pem 1024`
 2. `openssl req -new -key server-key.pem -out server-csr.pem`
