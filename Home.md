@@ -53,11 +53,10 @@ you can follow [this site](https://mnx.io/blog/removing-a-passphrase-from-an-ssl
 
 ## Creating a self-signed certificate
 
-[This tutorial](https://www.linux.com/learn/tutorials/392099-creating-self-signed-ssl-certificates-for-apache-on-linux) has excellent instructions on setting up an SSL certificate if you do not want to pay for one.  Chrome will not like the certificate because it's not issued by a Certificate Authority but it functions just fine if you ignore the security warnings.
+Assuming you have OpenSSL installed on your system, the following three commands will generate a certificate that you can use to enable a secure RemTroll server.
 
-You can follow these steps on the above site:  
+For the following, the private key file will be called server-key.pem and the SSL certificate will be called server-cert.pem.
 
-1. Generate the CSR
-1. Generate the Certificate
-1. new.cert.cert is your pubcert entry in the config file. 
-1. new.cert.key is your private key entry in the config file.  It will be password protected since you enter a password as part of the CSR step.  Follow the steps above to remove the password if you wish.
+1. `openssl genrsa -out server-key.pem 1024`
+2. `openssl req -new -key server-key.pem -out server-csr.pem`
+3. `openssl x509 -req -in server-csr.pem -signkey server-key.pem -out server-cert.pem`
