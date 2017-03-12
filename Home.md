@@ -53,7 +53,7 @@ you can follow [this site](https://mnx.io/blog/removing-a-passphrase-from-an-ssl
 
 ## Creating a self-signed certificate
 
-Assuming you have OpenSSL installed on your system, the following three commands will generate a certificate that you can use to enable a secure RemTroll server.
+Assuming you have [OpenSSL](https://www.openssl.org/) installed on your system, the following three commands will generate a certificate that you can use to enable a secure RemTroll server.
 
 For the following, the private key file will be called server-key.pem and the SSL certificate will be called server-cert.pem.
 
