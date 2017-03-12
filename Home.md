@@ -48,21 +48,11 @@ If you own a domain, we've used [CACert.org](http://www.cacert.org) to create
 certificates for free in the past.  The downside is that not all browsers and
 OSes/devices trust CACert so you may need to install their root certificate.  
 
-Testing has shown that even if you create a self-signed certificate, the app will just trust it so just making sure the server starts and serves properly is sufficient.  
-
-* [Circle Engineering](http://engineering.circle.com/https-authorized-certs-with-node-js/) -
-follow the steps here to create a server certificate (just the first section labeled "from scratch".
-* [5 tips on creating SSL certificates](https://blog.httpwatch.com/2013/12/12/five-tips-for-using-self-signed-ssl-certificates-with-ios/)
-Lessons learned and an easy way to get your certificate on your iPhone or iPad.
-
-If you'd like to remove the password on your RSA private key for the certificate,
-you can follow [this site](https://mnx.io/blog/removing-a-passphrase-from-an-ssl-key/).
-
 ## Self-signed certificate
 
 Assuming you have [OpenSSL](https://www.openssl.org/) installed on your system, the following three commands will generate a certificate that you can use to enable a secure RemTroll server.
 
-For the following, the private key file will be called **server-key.pem** and the SSL certificate will be called **server-cert.pem**.
+For the following, the private key file will be called **server-key.pem** and the SSL certificate will be called **server-cert.pem**.  We recommend placing them in a secure location and then running `remtroll --config` to indicate the full path to the certificate in your config.
 
 1. `openssl genrsa -out server-key.pem 1024`
 2. `openssl req -new -key server-key.pem -out server-csr.pem`
